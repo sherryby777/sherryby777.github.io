@@ -1,0 +1,17 @@
+# Landscape 主题配置（放在站点根目录，会覆盖主题包内的默认值）
+menu:
+  首页: /
+  项目: /projects/
+  关于: /about/
+  归档: /archives
+rss: /atom.xml
+subtitle: 数据分析实习方向 · 项目复盘与方法笔记
+sidebar: right
+widgets:
+- category
+- tag
+- archive
+- recent_posts
+excerpt_link: 阅读全文
+links:
+  github: https://github.com/sherryby777
