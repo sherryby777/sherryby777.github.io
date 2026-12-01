@@ -17,7 +17,8 @@ Hexo 8 静态站点 · GitHub Actions 自动构建 · GitHub Pages 托管
 | 页面 | 首页、归档、分类、标签、RSS、`/projects/` 项目索引、`/about/` 关于我 |
 | 菜单 | 首页 / 项目 / 关于 / 归档，右上角 GitHub 图标 |
 | 首篇文章 | `source/_posts/airline-customer-segmentation.md`（7 段骨架，标了「待填」） |
-| 写作模板 | `写作模板.md` |
+| 写作模板 | `写作模板.md`（查阅用）；`scaffolds/post.md`（新建文章时自动套用） |
+| 操作手册 | `操作手册.md`：改内容 / 加项目 / 编辑发布的逐步说明 |
 | git | 已 `git init` 并完成首次提交 |
 
 > 骨架里的「**待填**」和示范句子**不是你的真实结论**，发布前必须换成自己跑出来的数据和结论并删掉提示块。课程项目要注明「基于教材公开数据集」，不要写成企业实战。
@@ -70,15 +71,21 @@ git push -u origin main
 
 ## 以后写文章
 
+**完整操作步骤见 [`操作手册.md`](操作手册.md)**：改现有内容 / 增加一个完整新项目 / 用什么编辑 / 图片怎么放 / 出错怎么办，都在里面。
+
+最常用的一条链（命令里用英文短名，中文标题在 `title:` 里改）：
+
 ```bash
 cd "E:/workbuddy/2026-12-01-11-52-53/blog"
-npx hexo new post "文章标题"
-# 编辑 source/_posts/ 下新生成的 .md，照 写作模板.md 的 7 段写
-npm run server                      # 本地预览
+npx hexo new post "sql-window-functions"   # 自动生成带 7 段模板的新文章
+# 编辑 source/_posts/sql-window-functions.md；做完项目再去 source/projects/index.md 加一行
+npm run server                             # 本地预览 http://localhost:4000
 git add .
 git commit -m "post: 文章标题"
-git push                            # push 完自动构建发布，不用手动 generate / deploy
+git push                                   # push 完自动构建发布，不用手动 generate / deploy
 ```
+
+`scaffolds/post.md` 是新建文章的模板，`hexo new post` 会自动套用；想改模板改它一个文件即可。
 
 ---
 
